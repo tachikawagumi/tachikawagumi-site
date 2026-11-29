@@ -78,7 +78,7 @@ button[id^="test-"],button[id^="save-"]{min-height:44px;padding:10px 12px;backgr
 .vk-bell{display:grid;place-items:center;position:relative;width:37px;height:38px}
 .vk-bell svg{grid-area:1/1;transition:opacity .55s,transform .68s cubic-bezier(.16,1,.3,1)}
 .vk-ganta{opacity:0;transform:scale(.64);filter:drop-shadow(0 1px 3px #000)}
-.page[data-dig="3"] .vk-plain{color:#e9c27c}
+.page[data-dig="2"] .vk-plain{color:#e9c27c}
 
 
 #vk-tablets .tablet:disabled{cursor:default;pointer-events:none}
@@ -91,10 +91,9 @@ button[id^="test-"],button[id^="save-"]{min-height:44px;padding:10px 12px;backgr
 </style><style id="vk-pool-css">#vk-tablets .tablet-art{overflow:visible}
 #vk-tablets .tablet-art img{transition:filter .28s ease,opacity .75s ease}
 .page[data-dig="0"]{--vk-level:0%}
-.page[data-dig="1"]{--vk-level:22%}
-.page[data-dig="2"]{--vk-level:47%}
-.page[data-dig="3"]{--vk-level:73%}
-.page[data-dig="4"]{--vk-level:100%}
+.page[data-dig="1"]{--vk-level:30%}
+.page[data-dig="2"]{--vk-level:59%}
+.page[data-dig="3"]{--vk-level:100%}
 .page[data-dig="0"] #vk-tablets .tablet img{opacity:.49;filter:brightness(.61) saturate(.65)}
 .page[data-dig="1"] #vk-tablets .tablet img{opacity:.85}
 .page:not([data-dig]) .vk-pool{display:none}
@@ -110,16 +109,16 @@ button[id^="test-"],button[id^="save-"]{min-height:44px;padding:10px 12px;backgr
   mask-image:linear-gradient(90deg,transparent,#000 16%,#000 86%,transparent);
   transition:top 1.45s cubic-bezier(.19,.64,.25,1),opacity .5s .96s}
 .page[data-dig="0"] .vk-pool__line{opacity:.27}
-.page[data-dig="4"] .vk-pool,.page[data-dig="4"] .vk-pool__line{opacity:0}
+.page[data-dig="3"] .vk-pool,.page[data-dig="3"] .vk-pool__line{opacity:0}
 @media(max-width:632px){.vk-pool{left:-15px;right:-15px}}
 </style><style id="vk-ganta-reveal-css">.page #secret{min-height:62px}
 .vk-bell{width:54px;height:62px;transform-origin:50% 25%}
 .vk-ganta{opacity:0;transform:translateY(2px) scale(.74);filter:drop-shadow(0 2px 3px #000);transition:opacity 1.06s ease,transform 1.15s cubic-bezier(.2,.66,.34,1)}
 .page[data-ganta="yes"] .vk-ganta{opacity:1;transform:translateY(0) scale(1)}
 .page[data-ganta="yes"] .vk-plain{opacity:0;transform:translateY(1px) scale(.84)}
-.page[data-dig="4"]{--vk-level:87%}
-.page[data-dig="4"] .vk-pool{opacity:1}
-.page[data-dig="4"] .vk-pool__line{opacity:.23}
+.page[data-dig="3"]{--vk-level:87%}
+.page[data-dig="3"] .vk-pool{opacity:1}
+.page[data-dig="3"] .vk-pool__line{opacity:.23}
 .page[data-ganta="yes"]{--vk-level:100%}
 .page[data-ganta="yes"] .vk-pool__line,.page[data-ganta="yes"] .vk-pool{opacity:0}
 .vk-pool__sheen{position:absolute;inset:0;background-size:100% 100%;pointer-events:none;opacity:0;
@@ -137,8 +136,13 @@ button[id^="test-"],button[id^="save-"]{min-height:44px;padding:10px 12px;backgr
 }
 .page[data-dig="0"] .vk-pool__line{opacity:.52}
 .vk-pool__line{background:radial-gradient(ellipse at 68% 8%,#dbc39b78 0%,#9e7f5c4c 9%,#6c62552a 21%,transparent 54%),linear-gradient(180deg,#11191822 0%,#717b735d 4%,#899f9b55 6%,#293c3c48 13%,transparent 49%)}
-.page[data-dig="4"] .vk-pool__surface:after,.page[data-surge=yes] .vk-pool__surface:after{animation-play-state:paused}
+.page[data-dig="3"] .vk-pool__surface:after,.page[data-surge=yes] .vk-pool__surface:after{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.vk-pool__surface:after{display:none}}
+</style><style id="vk-living-water-css">.vk-living-water{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vk-pool__surface[data-live="yes"]{background-image:none!important;clip-path:none;transition:none}
+.vk-pool__surface[data-live="yes"]::after{display:none}
+.vk-pool__surface[data-live="yes"] .vk-living-water{display:block}
+.vk-pool:has(.vk-pool__surface[data-live="yes"]) .vk-pool__line{visibility:hidden}
 </style></head>
 <body><main class="page">
 <h1 class="vk-sr">株式会社太刀川組 WEB・AI事業部</h1>
@@ -504,7 +508,7 @@ function finish(){clearTimeout(timer);signal.classList.remove('connecting');sign
   const tablets=[...document.querySelectorAll('#vk-tablets button.tablet')];
   const status=document.getElementById('vk-dig-status');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  const full=4;
+  const full=3;
   let stage=0, settle=0, turnAt=0, settleSurge=0, transformed=false;
   function reveal(){
     page.dataset.dig=String(stage);
@@ -824,4 +828,122 @@ function finish(){clearTimeout(timer);signal.classList.remove('connecting');sign
   });
 })();
 </script>
-</body></html>
+<script id="vk-living-water-js">(() => {
+  'use strict';
+  const page=document.querySelector('.page'), pool=document.querySelector('.vk-pool');
+  const water=pool?.querySelector('.vk-pool__surface'), edge=pool?.querySelector('.vk-pool__line');
+  if(!water || !edge || !window.IntersectionObserver || !window.ResizeObserver)return;
+  const c=document.createElement('canvas'), ctx=c.getContext('2d');
+  if(!ctx)return;
+  c.className='vk-living-water';c.setAttribute('aria-hidden','true');
+  const m=water.style.backgroundImage.match(/^url\(["']?(data:image\/[^"')]+)["']?\)$/);
+  if(!m)return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const image=new Image();
+  let intersect=false,ready=false,raf=0,last=-Infinity,width=0,height=0,move=0,previous=0;
+  const full=Math.PI*2;
+  function sizing(){
+    const w=pool.clientWidth,h=pool.clientHeight;
+    const ratio=Math.min(1.35,760/Math.max(w,1),540/Math.max(h,1));
+    c.width=Math.max(1,Math.round(w*ratio));c.height=Math.max(1,Math.round(h*ratio));
+    width=w;height=h;last=-Infinity;
+  }
+  function active(){return ready&&!reduce.matches&&intersect&&!document.hidden&&page.dataset.ganta!=='yes'}
+  function loop(now){
+    raf=0;
+    if(!active())return;
+    raf=requestAnimationFrame(loop);
+    if(!width||!height||now-last<32)return;
+    last=now;
+    paint(now);
+  }
+  function paint(now, still=false){
+    if(!width||!height)return;
+    const t=now/1000, W=c.width,H=c.height,d=W/width;
+    const level=still ? (parseFloat(getComputedStyle(page).getPropertyValue('--vk-level'))||0)/100 : edge.offsetTop/height;
+    const y=H*(level+.045*(1-level));
+    move=.87*move+.13*Math.min(1,Math.abs(y-previous)/Math.max(d*3,.01));previous=y;
+    const lift=page.dataset.surge==='yes'?1.5:1;
+    const edgeY=x=>y+d*lift*(1+move*2.7)*(
+      2.35*Math.sin(x/W*full*1.37+t*1.28)
+      +1.1*Math.sin(x/W*full*3.41-t*1.71+.7)
+      +.40*Math.sin(x/W*full*6.17+t*2));
+    function crest(){
+      ctx.moveTo(0,edgeY(0));
+      for(let x=0;x<W;x+=Math.max(3,4*d))ctx.lineTo(x,edgeY(x));
+      ctx.lineTo(W,edgeY(W));
+    }
+    ctx.clearRect(0,0,W,H);
+    ctx.save();
+    ctx.beginPath();crest();ctx.lineTo(W,H+5);ctx.lineTo(0,H+5);ctx.closePath();ctx.clip();
+    const step=Math.max(2,Math.round(3*d));
+    const margin=Math.ceil(13*d), IW=image.width, IH=image.height;
+    for(let row=Math.max(0,Math.floor(y-margin));row<H;row+=step){
+      const z=row/H;
+      const dx=d*lift*(3+z*3+move*2)*(Math.sin(z*29-t*1.54)+.45*Math.sin(z*54+t*1.13));
+      const v=z+(.004+z*.008+move*.003)*Math.sin(z*24-t*1.26)+.003*Math.sin(z*45+t*1.1);
+      const sh=Math.min(IH,Math.max(1,(step+1)*IH/H));
+      const sy=Math.min(IH-sh,Math.max(0,v*IH));
+      ctx.drawImage(image,0,sy,IW,sh,-margin+dx,row,W+2*margin,Math.min(step+1,H-row));
+    }
+    // Cold water against the warm stone; keep the picture and golden reflection underneath.
+    const waterTone=ctx.createLinearGradient(0,y,0,H);
+    waterTone.addColorStop(0,'rgba(24,58,60,.51)');
+    waterTone.addColorStop(.32,'rgba(22,48,51,.30)');
+    waterTone.addColorStop(1,'rgba(13,26,30,.43)');
+    ctx.fillStyle=waterTone;ctx.fillRect(0,y-margin,W,H-y+margin);
+    ctx.globalCompositeOperation='screen';
+    const depth=Math.max(0,H-y);
+    for(let i=0;i<16;i++){
+      const drift=(i*.163+t*(.036+(i%3)*.008))%1;
+      const perspective=drift**1.44, yy=y+perspective*depth;
+      const lane=i%4;
+      const center=W*([.22,.42,.62,.79][lane]+.075*Math.sin(i*2.4+t*.63));
+      const span=W*(.043+.124*perspective+.039*(1+Math.sin(i*5.3)));
+      const fall=Math.sin(Math.PI*drift)**.85;
+      const glint=ctx.createLinearGradient(center-span,0,center+span,0);
+      const a=fall*(.45+move*.17)*(.61+.39*Math.sin(i*1.8+t*1.52)**2);
+      const gold=lane===2 || (i%6===0);
+      const color=gold?'225,186,113':'124,163,160';
+      glint.addColorStop(0,`rgba(${color},0)`);glint.addColorStop(.5,`rgba(${color},${a})`);glint.addColorStop(1,`rgba(${color},0)`);
+      ctx.strokeStyle=glint;ctx.lineWidth=d*(.75+1.15*perspective+move*.55);
+      ctx.beginPath();
+      for(let j=0;j<=24;j++){
+        const u=j/24,x=center-span+2*span*u;
+        const v=yy+d*(.75+perspective*1.4)*(Math.sin(u*6.5+i+t*1.2)+.48*Math.sin(u*13.9-t*1.5));
+        if(j===0)ctx.moveTo(x,v);else ctx.lineTo(x,v);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+    if(y<H-1){
+      const shadow=ctx.createLinearGradient(0,0,W,0);
+      shadow.addColorStop(0,'#121c1c00');shadow.addColorStop(.26,'#101719b8');shadow.addColorStop(.76,'#101719ba');shadow.addColorStop(1,'#121c1c00');
+      ctx.lineWidth=d*4;ctx.strokeStyle=shadow;ctx.beginPath();crest();ctx.stroke();
+      const tint=ctx.createLinearGradient(0,0,W,0);
+      tint.addColorStop(0,'#96b1a700');tint.addColorStop(.19,'rgba(161,195,181,.63)');
+      tint.addColorStop(.54,'rgba(173,198,178,.69)');
+      tint.addColorStop(.69,`rgba(232,206,153,${.83+move*.12})`);tint.addColorStop(.91,'rgba(143,178,171,.42)');tint.addColorStop(1,'#96b1a700');
+      ctx.lineWidth=d*(1.55+move*.55);ctx.strokeStyle=tint;ctx.beginPath();crest();ctx.stroke();
+    }
+  }
+
+  function sync(){
+    const show=ready;
+    water.dataset.live=show?'yes':'no';
+    if(!active()&&raf){cancelAnimationFrame(raf);raf=0;}
+    if(active()&&!raf)raf=requestAnimationFrame(loop);
+    if(show&&reduce.matches&&!document.hidden&&intersect)paint(0,true);
+  }
+  const seen=new IntersectionObserver(records=>{intersect=records[0].isIntersecting;sync()});
+  const resized=new ResizeObserver(()=>{sizing();sync()});
+  const stage=new MutationObserver(sync);
+  image.onload=()=>{
+    water.append(c);ready=true;sizing();seen.observe(pool);resized.observe(pool);
+    stage.observe(page,{attributes:true,attributeFilter:['data-ganta','data-dig']});
+    reduce.addEventListener?.('change',sync);document.addEventListener('visibilitychange',sync);
+    sync();
+  };
+  image.src=m[1];
+})();
+</script></body></html>
